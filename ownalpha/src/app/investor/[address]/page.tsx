@@ -84,15 +84,15 @@ export default function InvestorTerminalPage({ params }: { params: Promise<{ add
     ];
 
     const [chatInput, setChatInput] = useState('');
-    const [chatActivities, setChatActivities] = useState([
-        { id: 1, type: "message", initials: "DT", name: "Doug test", date: "Jan 24", text: "whats the issue ser?", replyTo: null, isAdmin: false },
-        { id: 4, type: "deposit", text: "3HtRLA...qtiN deposited $9.91 at Tier 0 (Instant)" },
-    ]);
+    type ChatActivity =
+        | { id: number; type: 'message'; initials: string; name: string; date: string; text: string; replyTo: string | null; isAdmin: boolean }
+        | { id: number; type: 'deposit'; text: string };
+    const [chatActivities, setChatActivities] = useState<ChatActivity[]>([]);
 
     const handleSendMessage = () => {
         if (!chatInput.trim() || !isConnected) return;
-
-        const newMessage = {
+    
+        const newMessage: ChatActivity = {
             id: Date.now(),
             type: "message",
             initials: "ME",
@@ -102,11 +102,10 @@ export default function InvestorTerminalPage({ params }: { params: Promise<{ add
             replyTo: null,
             isAdmin: false
         };
-
+    
         setChatActivities(prev => [...prev, newMessage]);
         setChatInput('');
     };
-
     return (
         <main className="min-h-screen flex flex-col px-4 lg:px-8 py-2 w-full max-w-[1600px] mx-auto bg-slate-50/50">
             {/* Top Navbar */}

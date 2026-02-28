@@ -21,16 +21,6 @@ import {
   Star,
   ArrowUpRight,
 } from "lucide-react";
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  ReferenceLine,
-} from "recharts";
 
 const GRAPH_DATA = [
   { time: "09:00", value: 248.2 },
@@ -736,6 +726,7 @@ export default function ProjectPage() {
             progress: 18.4,
             multiplier: 1.5,
           }}
+          amount="1"
           onClose={() => setShowMintModal(false)}
         />
       )}

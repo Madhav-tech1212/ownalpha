@@ -1,5 +1,4 @@
 import { Navbar } from '@/components/Navbar';
-import connectToDatabase from '@/lib/mongodb';
 import Movie from '@/models/Movie';
 import { notFound } from 'next/navigation';
 
@@ -8,9 +7,7 @@ export default async function MoviePage(
 ) {
   const { id } = await params;
 
-  await connectToDatabase();
-
-  const movie = await Movie.findById(id).lean();
+  const movie = await Movie.findById(id).lean<{ title: string; img: string; funds: string | number }>();
 
   if (!movie) {
     notFound();
