@@ -17,8 +17,8 @@
     "mongoos": "^0.0.1-security",
     "mongoose": "^9.2.3",
     "next": "16.1.6",
-    "react": "18.2.3",
-    "react-dom": "18.2.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "recharts": "^3.7.0",
     "viem": "^2.46.3",
     "wagmi": "^2.19.5"
